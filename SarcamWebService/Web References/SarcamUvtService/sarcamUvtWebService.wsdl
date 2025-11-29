@@ -1,0 +1,589 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="HelloWord">
+        <s:complexType />
+      </s:element>
+      <s:element name="HelloWordResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="HelloWordResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreatePackageTraMTransfer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="param" type="tns:ServiceRequestOfInPacKageTraM" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ServiceRequestOfInPacKageTraM">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Token" type="tns:Token" />
+          <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:InPacKageTraM" />
+          <s:element minOccurs="1" maxOccurs="1" name="PageIndex" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="PageSize" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Attachment" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Token">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="BranchCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="BranchId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="CoId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="BranchDesc" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DeviceId" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="InPacKageTraM">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="DocTraId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DocDate" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="DocNo" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="PackageTypeId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="DepotId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Depo2Id" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="EntityId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="SalesPersonId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="PacKageDList" type="tns:ArrayOfInPacKageD" />
+          <s:element minOccurs="0" maxOccurs="1" name="MoreInfo" type="tns:InPacKageTraM_MoreInfo" />
+          <s:element minOccurs="1" maxOccurs="1" name="PackageOperationType" type="tns:PackageOperationType" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsDocNoCreateAuto" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="Note1" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Note2" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PromptValues" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="SourceMId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="SourceDId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="LocationId" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfInPacKageD">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="InPacKageD" nillable="true" type="tns:InPacKageD" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="InPacKageD">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="LineNo" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="SourceApp2" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="PackageDetailType" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ItemId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="UnitId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Qty" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="QtyFreePrm" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="QtyFreeSec" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="PackageMId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="PackageMNo" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="LotId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="LotCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Note1" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Note2" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Note3" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MoreInfo" type="tns:InPacKageD_MoreInfo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="InPacKageD_MoreInfo">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ItemAttribute1Id" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ItemAttribute2Id" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ItemAttribute3Id" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="QualityId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ColorId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="PackageTypeId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="GrossWeight" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="NetWeight" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="QtyFreeSec" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="QtyFreePrm" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="FreePrmMId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="BwhLocationId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsSetLocationFromCode" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="SetLocationCode" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="InPacKageTraM_MoreInfo">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ItemAttribute1Id" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ItemAttribute2Id" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ItemAttribute3Id" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="LotId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="QualityId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ColorId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="PackageTypeId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Qty" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="ItemId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="UnitId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="SetOperationType" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="PackageOperationType" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsNotTransfer" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="ReadDocTraIdType" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Tare" type="s:decimal" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="PackageOperationType">
+        <s:restriction base="s:string">
+          <s:enumeration value="Giriş" />
+          <s:enumeration value="Palet" />
+          <s:enumeration value="Sevk" />
+          <s:enumeration value="Transfer" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="CreatePackageTraMTransferResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CreatePackageTraMTransferResult" type="tns:ServiceResultOfPackageInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ServiceResultOfPackageInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Result" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:PackageInfo" />
+          <s:element minOccurs="1" maxOccurs="1" name="PageIndex" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="TotalPage" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="PackageInfo">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="PackageTraMId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="PackageNo" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="PackageMId" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetPackageMInfo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="param" type="tns:ServiceRequestOfInPacKageM" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ServiceRequestOfInPacKageM">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Token" type="tns:Token" />
+          <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:InPacKageM" />
+          <s:element minOccurs="1" maxOccurs="1" name="PageIndex" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="PageSize" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Attachment" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="InPacKageM">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="WhouseId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="PackageNo" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="CanWhouseCouldEmpty" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="HasInputCriteria" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="InputOutputCriteria" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsMultiInputOutputCriteria" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="MultiInputOutputCriteriaValues" type="tns:ArrayOfInt" />
+          <s:element minOccurs="1" maxOccurs="1" name="BomPacKageTraMGetItems" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfInt">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="int" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetPackageMInfoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetPackageMInfoResult" type="tns:ServiceResultOfOutPacKageD" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ServiceResultOfOutPacKageD">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Result" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:OutPacKageD" />
+          <s:element minOccurs="1" maxOccurs="1" name="PageIndex" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="TotalPage" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="OutPacKageD">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ReadLocationId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ReadSequenceId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="PackageMId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="PackageNo" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ItemId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ItemCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ItemName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="UnitId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="UnitCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Qty" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="LotId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="LotCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="BranchUnitId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="BranchUnitCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="BranchUnitQty" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="GrossWeight" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="NetWeight" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="HasDetail" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="InputOutput" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Revort" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="QualityCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="QualityId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ColorCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ColorId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="PackageTypeCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="PackageTypeId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ItemAttribute1Id" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ItemAttribute2Id" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ItemAttribute3Id" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ItemAttribute1Code" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ItemAttribute2Code" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ItemAttribute3Code" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="QtyFreePrm" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="QtyFreeSec" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="FreePrmMId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="FreePrmMCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="WhouseCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="WhouseId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="LocationCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="LocationId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="PurchaseToleranceMax" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="SalesToleranceMax" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="PurchaseToleranceMin" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="SalesToleranceMin" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="SourceDId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="SourceMId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="SourceM3Id" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ItemAddString01" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="EntityId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="EntityName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Barcode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SerialNo" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="MultiplierBarcodeQty" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="SourceApp2" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="BomItems" type="tns:ArrayOfOutPacKageDBomItem" />
+          <s:element minOccurs="0" maxOccurs="1" name="SerialMList" type="tns:ArrayOfSerialMList" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfOutPacKageDBomItem">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="OutPacKageDBomItem" nillable="true" type="tns:OutPacKageDBomItem" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="OutPacKageDBomItem">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="PackageMId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="PackageMNo" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ItemId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="UnitId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="LotId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="LotCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ColorId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ColorCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="QualityId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="QualityCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ItemAttribute1Code" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ItemAttribute1Id" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ItemAttribute2Code" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ItemAttribute2Id" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ItemAttribute3Code" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ItemAttribute3Id" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="PackageTypeId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Qty" type="s:decimal" />
+          <s:element minOccurs="0" maxOccurs="1" name="ItemCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ItemName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="UnitCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="QtyFreeSec" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="QtyFreePrm" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="FreePrmMId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="FreePrmMCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="PurchaseToleranceMax" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="SalesToleranceMax" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="PurchaseToleranceMin" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="SalesToleranceMin" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="SourceDId" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfSerialMList">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="SerialMList" nillable="true" type="tns:SerialMList" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="SerialMList">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="SerialMId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="SerialNo" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ItemId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ItemCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ItemName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="UnitId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="UnitCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="WhouseCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="WhouseId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="LotId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="LotCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ColorId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ColorCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="QualityId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="QualityCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ItemAttribute1Code" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ItemAttribute1Id" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ItemAttribute2Code" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ItemAttribute2Id" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ItemAttribute3Code" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ItemAttribute3Id" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="PackageTypeCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="PackageTypeId" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="RevortPackage">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="param" type="tns:ServiceRequestOfPackageDetail" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ServiceRequestOfPackageDetail">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Token" type="tns:Token" />
+          <s:element minOccurs="0" maxOccurs="1" name="Value" type="tns:PackageDetail" />
+          <s:element minOccurs="1" maxOccurs="1" name="PageIndex" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="PageSize" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Attachment" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="PackageDetail">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="PackageMNo" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="PackageTraMId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="PackageMId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="LocationId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Qty" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="PackageDId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="PackageTraDId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ItemAttribute1" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ItemAttribute2" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ItemAttribute3" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ItemAttribute1Code" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ItemAttribute2Code" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ItemAttribute3Code" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="QualityId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="QualityCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ColorId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ColorCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="BwhLocationId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="LocationCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PackageNo" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="WhouseId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="UnitId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="LotId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="LotCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="FreePrmId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="FreeSecId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="PackageTypeId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="QtyFreePrm" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="QtyFreeSec" type="s:decimal" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="RevortPackageResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RevortPackageResult" type="tns:ServiceResultOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ServiceResultOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Result" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="Value" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="PageIndex" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="TotalPage" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="string" nillable="true" type="s:string" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="HelloWordSoapIn">
+    <wsdl:part name="parameters" element="tns:HelloWord" />
+  </wsdl:message>
+  <wsdl:message name="HelloWordSoapOut">
+    <wsdl:part name="parameters" element="tns:HelloWordResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreatePackageTraMTransferSoapIn">
+    <wsdl:part name="parameters" element="tns:CreatePackageTraMTransfer" />
+  </wsdl:message>
+  <wsdl:message name="CreatePackageTraMTransferSoapOut">
+    <wsdl:part name="parameters" element="tns:CreatePackageTraMTransferResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetPackageMInfoSoapIn">
+    <wsdl:part name="parameters" element="tns:GetPackageMInfo" />
+  </wsdl:message>
+  <wsdl:message name="GetPackageMInfoSoapOut">
+    <wsdl:part name="parameters" element="tns:GetPackageMInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="RevortPackageSoapIn">
+    <wsdl:part name="parameters" element="tns:RevortPackage" />
+  </wsdl:message>
+  <wsdl:message name="RevortPackageSoapOut">
+    <wsdl:part name="parameters" element="tns:RevortPackageResponse" />
+  </wsdl:message>
+  <wsdl:message name="HelloWordHttpGetIn" />
+  <wsdl:message name="HelloWordHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="HelloWordHttpPostIn" />
+  <wsdl:message name="HelloWordHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:portType name="SarcamUvtWebServiceSoap">
+    <wsdl:operation name="HelloWord">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Servis test</wsdl:documentation>
+      <wsdl:input message="tns:HelloWordSoapIn" />
+      <wsdl:output message="tns:HelloWordSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreatePackageTraMTransfer">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Ambalaj hareketi</wsdl:documentation>
+      <wsdl:input message="tns:CreatePackageTraMTransferSoapIn" />
+      <wsdl:output message="tns:CreatePackageTraMTransferSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPackageMInfo">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Ambalaj bilgisi</wsdl:documentation>
+      <wsdl:input message="tns:GetPackageMInfoSoapIn" />
+      <wsdl:output message="tns:GetPackageMInfoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RevortPackage">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Ambalaj çözme</wsdl:documentation>
+      <wsdl:input message="tns:RevortPackageSoapIn" />
+      <wsdl:output message="tns:RevortPackageSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="SarcamUvtWebServiceHttpGet">
+    <wsdl:operation name="HelloWord">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Servis test</wsdl:documentation>
+      <wsdl:input message="tns:HelloWordHttpGetIn" />
+      <wsdl:output message="tns:HelloWordHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="SarcamUvtWebServiceHttpPost">
+    <wsdl:operation name="HelloWord">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Servis test</wsdl:documentation>
+      <wsdl:input message="tns:HelloWordHttpPostIn" />
+      <wsdl:output message="tns:HelloWordHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="SarcamUvtWebServiceSoap" type="tns:SarcamUvtWebServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="HelloWord">
+      <soap:operation soapAction="http://tempuri.org/HelloWord" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreatePackageTraMTransfer">
+      <soap:operation soapAction="http://tempuri.org/CreatePackageTraMTransfer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPackageMInfo">
+      <soap:operation soapAction="http://tempuri.org/GetPackageMInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RevortPackage">
+      <soap:operation soapAction="http://tempuri.org/RevortPackage" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="SarcamUvtWebServiceSoap12" type="tns:SarcamUvtWebServiceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="HelloWord">
+      <soap12:operation soapAction="http://tempuri.org/HelloWord" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreatePackageTraMTransfer">
+      <soap12:operation soapAction="http://tempuri.org/CreatePackageTraMTransfer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPackageMInfo">
+      <soap12:operation soapAction="http://tempuri.org/GetPackageMInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RevortPackage">
+      <soap12:operation soapAction="http://tempuri.org/RevortPackage" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="SarcamUvtWebServiceHttpGet" type="tns:SarcamUvtWebServiceHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="HelloWord">
+      <http:operation location="/HelloWord" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="SarcamUvtWebServiceHttpPost" type="tns:SarcamUvtWebServiceHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="HelloWord">
+      <http:operation location="/HelloWord" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="SarcamUvtWebService">
+    <wsdl:port name="SarcamUvtWebServiceSoap" binding="tns:SarcamUvtWebServiceSoap">
+      <soap:address location="https://erp.sarcam.com.tr/customPrg/sarcamUvtWebService.asmx" />
+    </wsdl:port>
+    <wsdl:port name="SarcamUvtWebServiceSoap12" binding="tns:SarcamUvtWebServiceSoap12">
+      <soap12:address location="https://erp.sarcam.com.tr/customPrg/sarcamUvtWebService.asmx" />
+    </wsdl:port>
+    <wsdl:port name="SarcamUvtWebServiceHttpGet" binding="tns:SarcamUvtWebServiceHttpGet">
+      <http:address location="https://erp.sarcam.com.tr/customPrg/sarcamUvtWebService.asmx" />
+    </wsdl:port>
+    <wsdl:port name="SarcamUvtWebServiceHttpPost" binding="tns:SarcamUvtWebServiceHttpPost">
+      <http:address location="https://erp.sarcam.com.tr/customPrg/sarcamUvtWebService.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

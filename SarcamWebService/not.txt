@@ -1,0 +1,14 @@
+http://ermaswebservice.ofis.uyumcloud.com/service.asmx
+
+\\192.168.71.29\ermaswebservice
+.\ermas
+!1qazwsx
+
+
+http://oratest.ofis.uyumcloud.com/webservice/trm/uterminalservices.asmx
+
+\\192.168.71.29\YesilayWebService
+
+http://YesilayWebService.ofis.uyumcloud.com/
+
+Install-Package Npgsql -Version 4.0.6

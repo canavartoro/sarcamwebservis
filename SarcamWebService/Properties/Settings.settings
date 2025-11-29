@@ -1,0 +1,30 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="SarcamWebService.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="tracelavel" Type="System.Diagnostics.TraceLevel" Scope="Application">
+      <Value Profile="(Default)">Verbose</Value>
+    </Setting>
+    <Setting Name="YesilayWebService_SenfoniGS_GeneralSenfoniService" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">http://erp.yesilay.org.tr/WebService/General/GeneralSenfoniService.asmx</Value>
+    </Setting>
+    <Setting Name="SarcamWebService_SenfoniGS_GeneralSenfoniService" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">http://erp.yesilay.org.tr/WebService/General/GeneralSenfoniService.asmx</Value>
+    </Setting>
+    <Setting Name="SarcamWebService_ReportServ_ReportWebService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://192.168.1.3:200/WriteWebService/ReportWebService.asmx</Value>
+    </Setting>
+    <Setting Name="ReportUrl" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">http://192.168.1.3:200/</Value>
+    </Setting>
+    <Setting Name="UyumUrl" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">http://192.168.1.3:100/</Value>
+    </Setting>
+    <Setting Name="SarcamWebService_UyumWebServ_UyumWebService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://pgtest.ofis.uyumcloud.com/WebService/UyumWebService.asmx</Value>
+    </Setting>
+    <Setting Name="SarcamWebService_SarcamUvtService_SarcamUvtWebService" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://localhost:7727/customPrg/sarcamUvtWebService.asmx</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

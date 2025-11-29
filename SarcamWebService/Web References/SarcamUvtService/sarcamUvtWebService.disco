@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<discovery xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://schemas.xmlsoap.org/disco/">
+  <contractRef ref="https://erp.sarcam.com.tr/customPrg/sarcamUvtWebService.asmx?wsdl" docRef="https://erp.sarcam.com.tr/customPrg/sarcamUvtWebService.asmx" xmlns="http://schemas.xmlsoap.org/disco/scl/" />
+  <soap address="https://erp.sarcam.com.tr/customPrg/sarcamUvtWebService.asmx" xmlns:q1="http://tempuri.org/" binding="q1:SarcamUvtWebServiceSoap" xmlns="http://schemas.xmlsoap.org/disco/soap/" />
+  <soap address="https://erp.sarcam.com.tr/customPrg/sarcamUvtWebService.asmx" xmlns:q2="http://tempuri.org/" binding="q2:SarcamUvtWebServiceSoap12" xmlns="http://schemas.xmlsoap.org/disco/soap/" />
+</discovery>

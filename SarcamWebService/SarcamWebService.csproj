@@ -1,0 +1,1052 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props" Condition="Exists('..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{A644E3C2-F894-49C1-BEAD-2F0BC6F8B728}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>SarcamWebService</RootNamespace>
+    <AssemblyName>SarcamWebService</AssemblyName>
+    <TargetFrameworkVersion>v4.7.1</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+    <Use64BitIISExpress />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.AI.Agent.Intercept, Version=2.4.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.Agent.Intercept.2.4.0\lib\net45\Microsoft.AI.Agent.Intercept.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AI.DependencyCollector, Version=2.9.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.DependencyCollector.2.9.1\lib\net45\Microsoft.AI.DependencyCollector.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AI.PerfCounterCollector, Version=2.9.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.PerfCounterCollector.2.9.1\lib\net45\Microsoft.AI.PerfCounterCollector.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AI.ServerTelemetryChannel, Version=2.9.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.2.9.1\lib\net45\Microsoft.AI.ServerTelemetryChannel.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AI.Web, Version=2.9.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.Web.2.9.1\lib\net45\Microsoft.AI.Web.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AI.WindowsServer, Version=2.9.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.WindowsServer.2.9.1\lib\net45\Microsoft.AI.WindowsServer.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.ApplicationInsights, Version=2.9.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.2.9.1\lib\net45\Microsoft.ApplicationInsights.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.TelemetryCorrelation, Version=1.0.5.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.TelemetryCorrelation.1.0.5\lib\net45\Microsoft.AspNet.TelemetryCorrelation.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.12.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Npgsql, Version=4.0.6.0, Culture=neutral, PublicKeyToken=5d8b90d52f46fda7, processorArchitecture=MSIL">
+      <HintPath>..\packages\Npgsql.4.0.6\lib\net451\Npgsql.dll</HintPath>
+    </Reference>
+    <Reference Include="Oracle.ManagedDataAccess, Version=4.122.1.0, Culture=neutral, PublicKeyToken=89b483f429c47342, processorArchitecture=MSIL">
+      <HintPath>..\packages\Oracle.ManagedDataAccess.12.2.1100\lib\net40\Oracle.ManagedDataAccess.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Buffers, Version=4.0.2.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.4.0\lib\netstandard2.0\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Diagnostics.DiagnosticSource.4.5.0\lib\net45\System.Diagnostics.DiagnosticSource.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Management" />
+    <Reference Include="System.Memory, Version=4.0.1.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.2\lib\netstandard2.0\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.4.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Caching" />
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.4.5.2\lib\netstandard2.0\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Channels">
+      <HintPath>..\..\..\..\Senfoni\branches\Erp.4.2109\Senfoni\CommonDll\Debug\System.Threading.Channels.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.2\lib\netstandard2.0\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ValueTuple.4.5.0\lib\net47\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Default.aspx" />
+    <Content Include="Global.asax" />
+    <Content Include="ApplicationInsights.config" />
+    <Content Include="api.ashx" />
+    <None Include="Web References\SarcamUvtService\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\SarcamUvtService\sarcamUvtWebService.disco" />
+    <Content Include="zzv_package_cycle_count_d.sql" />
+    <None Include="packages.config" />
+    <None Include="Web References\MobileWhouseService\MobileWhouse.disco" />
+    <Content Include="Web References\Prod\MobServiceResultOfBoolean.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <None Include="Web References\Prod\Production.disco" />
+    <None Include="Web References\ReportServ\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\ReportServ\ReportWebService.wsdl" />
+    <Content Include="Web References\ReportServ\ServiceResultOfArrayOfByte.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <None Include="Web References\SarcamUvtService\sarcamUvtWebService.wsdl" />
+    <Content Include="Web References\SarcamUvtService\ServiceResultOfPackageInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\SarcamUvtService\ServiceResultOfOutPacKageD.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <None Include="Web References\SaveService\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\ReportServ\ReportWebService.disco" />
+    <Content Include="Web References\SaveService\ServiceResultOfBoolean.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\SaveService\ServiceResultOfListOfInt32.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <None Include="Web References\Prod\Production.wsdl" />
+    <None Include="Web References\Prod\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <Content Include="Web References\Prod\ServiceResultOfBoolean.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\Prod\ServiceResultOfDonationCardInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\Prod\ServiceResultOfInt32.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\Prod\ServiceResultOfItemMForSerial.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\Prod\ServiceResultOfListOfAcceptInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\Prod\ServiceResultOfListOfDocTra.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\Prod\ServiceResultOfListOfItemInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\Prod\ServiceResultOfListOfItemWithName.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\Prod\ServiceResultOfListOfOrderOutsideInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\Prod\ServiceResultOfListOfPrdGobalInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\Prod\ServiceResultOfListOfRequestDetails.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\Prod\ServiceResultOfListOfRequestInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\Prod\ServiceResultOfListOfWorderBomDInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\Prod\ServiceResultOfListOfWorderMInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\Prod\ServiceResultOfListOfWorderOpDInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\Prod\ServiceResultOfListOfWoTypeInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\Prod\ServiceResultOfListOfWstationOutInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\Prod\ServiceResultOfOutsideTrailingMInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\Prod\ServiceResultOfTransferMInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\Prod\ServiceResultOfWorderAcOpInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <None Include="Web References\SaveService\UyumSaveWebService.disco" />
+    <Content Include="Web References\SenfoniGS\ServiceResultOfBoolean1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\SenfoniGS\ServiceResultOfListOfFieldPermissionSetup1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\SenfoniGS\ServiceResultOfListOfInt321.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\SenfoniGS\ServiceResultOfListOfServiceWaybillInfoForTnt1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfBoolean1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfDataTable1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfInt321.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfItemInfo1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfItemPickingDetailInfo1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfItemPickingDetailResult1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfItemPickingInfo1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfItemPickingParam1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfListOfBWHItemInfo1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfListOfCoEntityInfo1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfListOfDepot1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfListOfDocTra1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfListOfInt321.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfListOfItemInfo1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfListOfItemMInfo1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfListOfItemWithName1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfListOfNameIdItem1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfListOfOrderDInfo1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfListOfOrderMInfo1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfListOfRafSayimDetay1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfListOfRafSayimFisi1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfListOfReferralDetailInfo1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfListOfReferralInfo1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfListOfSelectActualImpMForBwhInM1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfListOfSevkiyatInfo1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfListOfStokRafInfo1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfLoginResult1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfNameIdItem1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfPackageDetail1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfPackageDetailResult1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfPackageInfo1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfPackageTraMInfo1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfPaketSayimResult1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfRafHareketM1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfRafSayimFisi1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfStokHareketM1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MobileWhouseService\ServiceResultOfString1.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <None Include="Web References\SaveService\UyumSaveWebService.wsdl" />
+    <Content Include="Web References\SaveService\UyumServiceResponseOfString.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <None Include="Web References\UTerminalService\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\SenfoniGS\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\MobileWhouseService\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <Content Include="Web References\UTerminalService\ServiceResultOfArrayOfCurrencyInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfArrayOfDecimal.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfArrayOfEmployeeEarningMock.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfArrayOfOutPacKageD.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfArrayOfSalesPersonInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfAssetCardInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfBoolean.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfDecimal.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfGetBranchProfileOut.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfInt32.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfItemInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfItemPickingDetailInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfItemPickingDetailResult.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfItemPickingInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfItemPickingParam.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfCoDiscOutParam.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfColumnLabels.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfDepoListOut.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfDepoStokOutParam.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfDepot.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfDocTra.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfEntesItemDList.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfEntesItemMOut.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfGetItemListOutResult.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfInt32.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfItemDInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfItemMInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfItemWithName.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfLotOutParam.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfNameIdItem.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfOrderDInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfOrderDInfoSoybas.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfOrderMInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfOutGetPacKageM.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfPackageTypeOut.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfPrdWorderAcOpOut.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfRafSayimDetay.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfRafSayimFisi.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfReferralDetailInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfReferralInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfSevkiyatInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfSoybasLotQtyOut.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfSoybasPipePlaningMOut.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfSoybasPipeReserveOut.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfSoybasPurchaseOut.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfStokRafInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfTrmActualImpDOutParam.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfTrmActualImpMOutParam.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfTrmCoEntityOutParam.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfTrmDocTraOutParam.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfTrmOrderMOutParam.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfTrmOutsideOrderDOutParam.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfTrmTransferDOutParam.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfTrmTransferMOutParam.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfTrmWorderBomDMaterialOutParam.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfTrmWorderMOutParam.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfTrmWorderOpDOutParam.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfTrmWstationEmployeesOutParam.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfTrmWStationOutParam.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfUTrmOrderDListOutParam.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfVehicleOut.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfWorkPlace.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfYuklemeDOutParam.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfYuklemeMOutParam.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfLoginResult.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfMblTermParamResponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfNameIdItem.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfOutDocNoParameter.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfOutPacKageD.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfPackageDetail.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfPackageInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfPackageTraInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfPrdWorderAcOpOut.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfRafHareketM.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfRafSayimFisi.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfSoybasDataPairingOut.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfStokHareketM.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfString.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfTrmTransferMOutParam.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfTrmWorderAcOpOutParams.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfTrmWorderMout.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfBoyutPlastikItemInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfBoyutPlastikOrderDOut.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfGetTransferDOutParam.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfGetTransferMOutParam.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfObject.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfSoybasBarcodeLabelOutParam.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfSoybasEntityOutParam.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfSoybasLotOutParam.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfSoybasOrderPreparationOutParam.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfTrmActualImpMForBwhInDOutParam.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfTrmActualImpMForBwhInMOutParam.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfSoybasBarcodeLabelOutParam.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UTerminalService\ServiceResultOfListOfKmkWoAcAddMtrDInf.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <None Include="Web References\UTerminalService\uterminalservices.disco" />
+    <None Include="Properties\PublishProfiles\sarcam.pubxml" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\MobileWhouseService\MobileWhouse.wsdl" />
+    <None Include="Web References\SenfoniGS\GeneralSenfoniService.wsdl" />
+    <Content Include="Service.asmx" />
+    <None Include="Web References\UTerminalService\uterminalservices.wsdl" />
+    <None Include="Web References\UyumWebServ\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <Content Include="Web References\UyumWebServ\UyumServiceResponseOfBoolean.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UyumWebServ\UyumServiceResponseOfDataTable.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UyumWebServ\UyumServiceResponseOfInt32.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\UyumWebServ\UyumServiceResponseOfString.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <None Include="Web References\UyumWebServ\UyumWebService.wsdl" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Web References\SenfoniGS\GeneralSenfoniService.disco" />
+    <None Include="Web References\UyumWebServ\UyumWebService.disco" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="api.ashx.cs">
+      <DependentUpon>api.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="Data\IDataClient.cs" />
+    <Compile Include="Data\DataClient.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\ConnectionHelper.cs" />
+    <Compile Include="Helpers\DateTimeConverter.cs" />
+    <Compile Include="Helpers\DocNumberGenerator.cs" />
+    <Compile Include="Helpers\ExtensionMethods.cs" />
+    <Compile Include="Helpers\Logger.cs" />
+    <Compile Include="Helpers\LoginHelper.cs" />
+    <Compile Include="Helpers\PackageHelper.cs" />
+    <Compile Include="Helpers\QueryHelper.cs" />
+    <Compile Include="Helpers\SarfCikisHelper.cs" />
+    <Compile Include="Helpers\StringUtil.cs" />
+    <Compile Include="Helpers\TempDataHelper.cs" />
+    <Compile Include="Helpers\XmlHelper.cs" />
+    <Compile Include="Models\AssetCardModel.cs" />
+    <Compile Include="Models\AssetLocationModel.cs" />
+    <Compile Include="Models\BarcodeTypeModel.cs" />
+    <Compile Include="Models\BaseModel.cs" />
+    <Compile Include="Models\BhwItemModel.cs" />
+    <Compile Include="Models\BranchItemModel.cs" />
+    <Compile Include="Models\BranchModel.cs" />
+    <Compile Include="Models\BranchProfileModel.cs" />
+    <Compile Include="Models\BranchWhouseModel.cs" />
+    <Compile Include="Models\BrandModel.cs" />
+    <Compile Include="Models\CoDocTraModel.cs" />
+    <Compile Include="Models\CoEntityModel.cs" />
+    <Compile Include="Models\CompanyModel.cs" />
+    <Compile Include="Models\DocTraModel.cs" />
+    <Compile Include="Models\EntityModel.cs" />
+    <Compile Include="Models\OutPacKageDInf.cs" />
+    <Compile Include="Models\PackageTempAddItemInParam.cs" />
+    <Compile Include="Models\PackageTraM.cs" />
+    <Compile Include="Models\QLTT_LQC_RESULT.cs" />
+    <Compile Include="Models\QLTT_LQC_MASTER.cs" />
+    <Compile Include="Models\ReferralOrderDetail.cs" />
+    <Compile Include="Models\UserParam.cs" />
+    <Compile Include="Models\ItemBarcodeModel.cs" />
+    <Compile Include="Models\ItemModel.cs" />
+    <Compile Include="Models\ListFilterModel.cs" />
+    <Compile Include="Models\OrderM.cs" />
+    <Compile Include="Models\OrderD.cs" />
+    <Compile Include="Models\ItemDemandModel.cs" />
+    <Compile Include="Models\OrderModel.cs" />
+    <Compile Include="Models\PackageDetailModel.cs" />
+    <Compile Include="Models\PackageTypeModel.cs" />
+    <Compile Include="Models\PackageFilterModel.cs" />
+    <Compile Include="Models\ProjectListModel.cs" />
+    <Compile Include="Models\ProjectModel.cs" />
+    <Compile Include="Models\QrCodeModel.cs" />
+    <Compile Include="Models\RecordModel.cs" />
+    <Compile Include="Models\ReferralOrder.cs" />
+    <Compile Include="Models\ServiceResult.cs" />
+    <Compile Include="Models\TempDocumentD.cs" />
+    <Compile Include="Models\TempDocumentDQr.cs" />
+    <Compile Include="Models\TempDocumentM.cs" />
+    <Compile Include="Models\TempDocumentModel.cs" />
+    <Compile Include="Models\Token.cs" />
+    <Compile Include="Models\UnitModel.cs" />
+    <Compile Include="Models\VehicleModel.cs" />
+    <Compile Include="Models\WhouseModel.cs" />
+    <Compile Include="Models\WhouseTransactionModel.cs" />
+    <Compile Include="Process\Action\AddPackageCycleCountMethod.cs" />
+    <Compile Include="Process\Action\BaseMethod.cs" />
+    <Compile Include="Process\Action\ClosePackageCycleCountMethod.cs" />
+    <Compile Include="Process\Action\CreateKmkWoAcAddMtrMethod.cs" />
+    <Compile Include="Process\Action\CreateNewPackageMethod.cs" />
+    <Compile Include="Process\Action\FindBwhItemBalanceMethod.cs" />
+    <Compile Include="Process\Action\FindPrdWorderMethod.cs" />
+    <Compile Include="Process\Action\GetBarcodeMethod.cs" />
+    <Compile Include="Process\Action\GetItemInfoMethod.cs" />
+    <Compile Include="Process\Action\GetItemPickingDetailsMethod.cs" />
+    <Compile Include="Process\Action\GetItemQtyMethod.cs" />
+    <Compile Include="Process\Action\GetLocationInfoMethod.cs" />
+    <Compile Include="Process\Action\GetLQCDetailMethod.cs" />
+    <Compile Include="Process\Action\GetMasterQMMethod.cs" />
+    <Compile Include="Process\Action\GetPackageCycleCountMethod.cs" />
+    <Compile Include="Process\Action\GetPackageInfoMethod.cs" />
+    <Compile Include="Process\Action\GetPackageMInfoMethod.cs" />
+    <Compile Include="Process\Action\GetPrintersMethod.cs" />
+    <Compile Include="Process\Action\GetReferralOrderDetailsMethod.cs" />
+    <Compile Include="Process\Action\GetReferralOrdersDetailMethod.cs" />
+    <Compile Include="Process\Action\GetReferralOrdersMethod.cs" />
+    <Compile Include="Process\Action\GetRejectionDefinitonsMethod.cs" />
+    <Compile Include="Process\Action\GetSalesPersonsMethod.cs" />
+    <Compile Include="Process\Action\GetSarcamLocationsMethod.cs" />
+    <Compile Include="Process\Action\GetSevkiyatlarMethod.cs" />
+    <Compile Include="Process\Action\GetStokRafInfoMethod.cs" />
+    <Compile Include="Process\Action\GetTerminalParameterMethod.cs" />
+    <Compile Include="Process\Action\GetTransportTypesMethod.cs" />
+    <Compile Include="Process\Action\GetUsersMethod.cs" />
+    <Compile Include="Process\Action\GetVehicleOutListMethod.cs" />
+    <Compile Include="Process\Action\GetWorderOpDMethod.cs" />
+    <Compile Include="Process\Action\GetWstationsMethod.cs" />
+    <Compile Include="Process\Action\HandsetBranchParametreMethod.cs" />
+    <Compile Include="Process\Action\InsertRafHareketFisiDevamMethod.cs" />
+    <Compile Include="Process\Action\InsertRafHareketFisiFirstMethod.cs" />
+    <Compile Include="Process\Action\KMKTransferMethod.cs" />
+    <Compile Include="Process\Action\PackageCreateOrderShippingMethod.cs" />
+    <Compile Include="Process\Action\PackageInfoMethod.cs" />
+    <Compile Include="Process\Action\PackageMSetNumuneMethod.cs" />
+    <Compile Include="Process\Action\PackageTempAddItemMethod.cs" />
+    <Compile Include="Process\Action\PackageTempDeleteItemMethod.cs" />
+    <Compile Include="Process\Action\QualityReControlGetMethod.cs" />
+    <Compile Include="Process\Action\QualityReControlMethod.cs" />
+    <Compile Include="Process\Action\RafHareketIlkYuklemeMethod.cs" />
+    <Compile Include="Process\Action\RafHareketKaydetMethod.cs" />
+    <Compile Include="Process\Action\RemovePackegeDMethod.cs" />
+    <Compile Include="Process\Action\RevortPackageMethod.cs" />
+    <Compile Include="Process\Action\SaveItemPickingDetailMethod.cs" />
+    <Compile Include="Process\Action\SaveLqcMasterMethod.cs" />
+    <Compile Include="Process\Action\SaveLqcResultMethod.cs" />
+    <Compile Include="Process\Action\SelectRafMethod.cs" />
+    <Compile Include="Process\Action\SendDirectReport2Method.cs" />
+    <Compile Include="Process\Objects\JsonObject.cs" />
+    <Compile Include="Process\Objects\MasterQM.cs" />
+    <Compile Include="Process\Objects\ReferralDetailInfo.cs" />
+    <Compile Include="Process\Objects\RejectionDefiniton.cs" />
+    <Compile Include="Process\Objects\TerminalParameter.cs" />
+    <Compile Include="Process\Objects\TransportTypesInf.cs" />
+    <Compile Include="Process\Objects\WorderMInf.cs" />
+    <Compile Include="Process\Objects\WstationInf.cs" />
+    <Compile Include="Process\Objects\zzzt_sarcam_location.cs" />
+    <Compile Include="Process\Params\FindBwhItemBalanceParam.cs" />
+    <Compile Include="Process\Params\FindPrdWorderParam.cs" />
+    <Compile Include="Process\Params\GetPackageMInfoParam.cs" />
+    <Compile Include="Process\Params\KmkTransferParam.cs" />
+    <Compile Include="Process\Params\LoginParam.cs" />
+    <Compile Include="Process\Params\PackageCreateOrderShippingParam.cs" />
+    <Compile Include="Process\Params\PackageTempAddItemInParam.cs" />
+    <Compile Include="Process\Params\PackageTempAddItemParam.cs" />
+    <Compile Include="Process\Params\RafHareketParam.cs" />
+    <Compile Include="Process\Params\SaveItemPickingDetailParam.cs" />
+    <Compile Include="Process\Params\SaveLqcMasterParam.cs" />
+    <Compile Include="Process\Params\SelectParam.cs" />
+    <Compile Include="Process\Params\ServiceParam.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="Service.asmx.cs">
+      <DependentUpon>Service.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Web References\MobileWhouseService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\Prod\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\ReportServ\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\SarcamUvtService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\SaveService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\SenfoniGS\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\UTerminalService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\UyumWebServ\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferences Include="Web References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferenceUrl Include="http://erp.sarcam.com.tr/customPrg/sarcamUvtWebService.asmx">
+      <UrlBehavior>Static</UrlBehavior>
+      <RelPath>Web References\SarcamUvtService\</RelPath>
+      <UpdateFromURL>http://erp.sarcam.com.tr/customPrg/sarcamUvtWebService.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>SarcamWebService_SarcamUvtService_SarcamUvtWebService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://pgtestreports.ofis.uyumcloud.com/WriteWebService/ReportWebService.asmx">
+      <UrlBehavior>Static</UrlBehavior>
+      <RelPath>Web References\ReportServ\</RelPath>
+      <UpdateFromURL>http://pgtestreports.ofis.uyumcloud.com/WriteWebService/ReportWebService.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>SarcamWebService_ReportServ_ReportWebService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://oratest.ofis.uyumcloud.com/WebService/Erp/UyumSaveWebService.asmx">
+      <UrlBehavior>Static</UrlBehavior>
+      <RelPath>Web References\SaveService\</RelPath>
+      <UpdateFromURL>http://oratest.ofis.uyumcloud.com/WebService/Erp/UyumSaveWebService.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>DeltaGWebService_SaveService_UyumSaveWebService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://oratest.ofis.uyumcloud.com/WebService/MW/Production.asmx">
+      <UrlBehavior>Static</UrlBehavior>
+      <RelPath>Web References\Prod\</RelPath>
+      <UpdateFromURL>http://oratest.ofis.uyumcloud.com/WebService/MW/Production.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>YesilayWebService_Prod_Production</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://localhost:4444/WebService/General/GeneralSenfoniService.asmx">
+      <UrlBehavior>Static</UrlBehavior>
+      <RelPath>Web References\SenfoniGS\</RelPath>
+      <UpdateFromURL>http://localhost:4444/WebService/General/GeneralSenfoniService.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>YesilayWebService_SenfoniGS_GeneralSenfoniService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://pgtest.ofis.uyumcloud.com/WebService/MW/MobileWhouse.asmx">
+      <UrlBehavior>Static</UrlBehavior>
+      <RelPath>Web References\MobileWhouseService\</RelPath>
+      <UpdateFromURL>http://pgtest.ofis.uyumcloud.com/WebService/MW/MobileWhouse.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>YesilayWebService_MobileWhouseService_MobileWhouse</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://192.168.1.3/webservice/trm/uterminalservices.asmx">
+      <UrlBehavior>Static</UrlBehavior>
+      <RelPath>Web References\UTerminalService\</RelPath>
+      <UpdateFromURL>http://192.168.1.3/webservice/trm/uterminalservices.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>YesilayWebService_UTerminalService_UTerminalServices</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://pgtest.ofis.uyumcloud.com/WebService/UyumWebService.asmx">
+      <UrlBehavior>Static</UrlBehavior>
+      <RelPath>Web References\UyumWebServ\</RelPath>
+      <UpdateFromURL>http://pgtest.ofis.uyumcloud.com/WebService/UyumWebService.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>SarcamWebService_UyumWebServ_UyumWebService</CachedSettingsPropName>
+    </WebReferenceUrl>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Log\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>False</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>51623</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:51622/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.ApplicationInsights.DependencyCollector.2.9.1\build\Microsoft.ApplicationInsights.DependencyCollector.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.ApplicationInsights.DependencyCollector.2.9.1\build\Microsoft.ApplicationInsights.DependencyCollector.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.ApplicationInsights.PerfCounterCollector.2.9.1\build\Microsoft.ApplicationInsights.PerfCounterCollector.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.ApplicationInsights.PerfCounterCollector.2.9.1\build\Microsoft.ApplicationInsights.PerfCounterCollector.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.2.9.1\build\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.2.9.1\build\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.ApplicationInsights.WindowsServer.2.9.1\build\Microsoft.ApplicationInsights.WindowsServer.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.ApplicationInsights.WindowsServer.2.9.1\build\Microsoft.ApplicationInsights.WindowsServer.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.ApplicationInsights.Web.2.9.1\build\Microsoft.ApplicationInsights.Web.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.ApplicationInsights.Web.2.9.1\build\Microsoft.ApplicationInsights.Web.targets'))" />
+  </Target>
+  <Import Project="..\packages\Microsoft.ApplicationInsights.DependencyCollector.2.9.1\build\Microsoft.ApplicationInsights.DependencyCollector.targets" Condition="Exists('..\packages\Microsoft.ApplicationInsights.DependencyCollector.2.9.1\build\Microsoft.ApplicationInsights.DependencyCollector.targets')" />
+  <Import Project="..\packages\Microsoft.ApplicationInsights.PerfCounterCollector.2.9.1\build\Microsoft.ApplicationInsights.PerfCounterCollector.targets" Condition="Exists('..\packages\Microsoft.ApplicationInsights.PerfCounterCollector.2.9.1\build\Microsoft.ApplicationInsights.PerfCounterCollector.targets')" />
+  <Import Project="..\packages\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.2.9.1\build\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.targets" Condition="Exists('..\packages\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.2.9.1\build\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.targets')" />
+  <Import Project="..\packages\Microsoft.ApplicationInsights.WindowsServer.2.9.1\build\Microsoft.ApplicationInsights.WindowsServer.targets" Condition="Exists('..\packages\Microsoft.ApplicationInsights.WindowsServer.2.9.1\build\Microsoft.ApplicationInsights.WindowsServer.targets')" />
+  <Import Project="..\packages\Microsoft.ApplicationInsights.Web.2.9.1\build\Microsoft.ApplicationInsights.Web.targets" Condition="Exists('..\packages\Microsoft.ApplicationInsights.Web.2.9.1\build\Microsoft.ApplicationInsights.Web.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
