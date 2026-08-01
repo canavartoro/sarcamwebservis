@@ -41,7 +41,7 @@ namespace SarcamWebService.SarcamUvtService {
         
         /// <remarks/>
         public SarcamUvtWebService() {
-            this.Url = "https://erp.sarcam.com.tr/customPrg/sarcamUvtWebService.asmx";
+            this.Url = "https://erp.sarcam.com.tr/customPrg/XML/sarcamUvtWebService.asmx";
             if ((this.IsLocalFileSystemWebService(this.Url) == true)) {
                 this.UseDefaultCredentials = true;
                 this.useDefaultCredentialsSetExplicitly = false;

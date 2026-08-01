@@ -27,7 +27,9 @@ namespace SarcamWebService.Process.Objects
         public int bom_m_id { get; set; }
         public bool use_man2 { get; set; }
         public bool measurement_Ok { get; set; }
-    }
+        public int worder_m_id { get; set; }
+
+	}
 
     public class MasterQD
     {

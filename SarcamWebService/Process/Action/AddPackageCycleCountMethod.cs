@@ -38,9 +38,9 @@ namespace SarcamWebService.Process.Action
                         }.ToString();
                     }
 
-                    var packageInfs = db.Select<PackageLiteInfo>($"SELECT pk.package_id,pk.whouse_id,wh.whouse_code,pk.input_output,pk.revort,pk.item_id,pk.has_detail FROM invd_package_m pk INNER JOIN invd_whouse wh ON pk.whouse_id = wh.whouse_id WHERE pk.package_no = '{serviceparam.SearchEntity}'");
-                    if (packageInfs != null && packageInfs.Count > 0)
-                    {
+                    //var packageInfs = db.Select<PackageLiteInfo>($"SELECT pk.package_id,pk.whouse_id,wh.whouse_code,pk.input_output,pk.revort,pk.item_id,pk.has_detail FROM invd_package_m pk INNER JOIN invd_whouse wh ON pk.whouse_id = wh.whouse_id WHERE pk.package_no = '{serviceparam.SearchEntity}'");
+                    //if (packageInfs != null && packageInfs.Count > 0)
+                    //{
                         //if (packageInfs[0].whouse_id != serviceparam.DepotId)
                         //{
                         //    return new JsonObject<List<PackageDetailModel>>()
@@ -102,15 +102,15 @@ namespace SarcamWebService.Process.Action
                         //        Message = $"Ambalaj çıkış durumunda! {serviceparam.SearchEntity}"
                         //    }.ToString();
                         //}*/
-                    }
-                    else
-                    {
-                        return new ResultObject<List<PackageDetailModel>>()
-                        {
-                            Status = false,
-                            Message = $"Ambalaj bulunamadı! {serviceparam.SearchEntity}"
-                        }.ToString();
-                    }
+                    //}
+                    //else
+                    //{
+                    //    return new ResultObject<List<PackageDetailModel>>()
+                    //    {
+                    //        Status = false,
+                    //        Message = $"Ambalaj bulunamadı! {serviceparam.SearchEntity}"
+                    //    }.ToString();
+                    //}
 
 
                     if (serviceparam.GetBaseInfo)
@@ -128,7 +128,7 @@ namespace SarcamWebService.Process.Action
                                 Message = $"Ambalaj bu sayımda daha önce okutulmuştur! {serviceparam.SearchEntity}"
                             }.ToString();
                         }*/
-                        var errmsg = db.ExecuteScalar($@"SELECT ""uyumsoft"".""zzf_check_cycle_package""('{serviceparam.SearchEntity}',{serviceparam.DepotId},{serviceparam.Token.UserId})");
+                        var errmsg = db.ExecuteScalar($@"SELECT ""uyumsoft"".""zzf_check_cycle_package""('{serviceparam.SearchEntity}',{serviceparam.DepotId},{serviceparam.Token.UserId},{serviceparam.InfoId},{serviceparam.IsItemPicking})");
                         if (!object.ReferenceEquals(errmsg, null) && !string.IsNullOrEmpty(errmsg.ToString()))
                         {
                             return new ResultObject<List<PackageDetailModel>>()
@@ -137,15 +137,28 @@ namespace SarcamWebService.Process.Action
                                 Message = errmsg.ToString()
                             }.ToString();
                         }
+                        jsonObject.Status = true;
 
-                        jsonObject.Status = db.Execute($"INSERT INTO zz_package_cycle_count_d (create_user_id,create_date,package_cycle_count_m_id,co_id,branch_id,package_no,whouse_id,bwh_location_id) VALUES ({serviceparam.Token.UserId},NOW(),{serviceparam.InfoId},{serviceparam.Token.CoId},{serviceparam.Token.BranchId},'{serviceparam.SearchEntity}',{serviceparam.DepotId},{serviceparam.IsItemPicking}) ");
-                    }
+						//jsonObject.Status = db.Execute($"INSERT INTO zz_package_cycle_count_d (create_user_id,create_date,package_cycle_count_m_id,co_id,branch_id,package_no,whouse_id,bwh_location_id) VALUES ({serviceparam.Token.UserId},NOW(),{serviceparam.InfoId},{serviceparam.Token.CoId},{serviceparam.Token.BranchId},'{serviceparam.SearchEntity}',{serviceparam.DepotId},{serviceparam.IsItemPicking}) ");
+					}
                     jsonObject.Message = db.Message;
-                    jsonObject.Values = db.Select<PackageDetailModel>(string.Format(PackageDetailModel.SQL_STRING, serviceparam.InfoId));
-                    if (jsonObject.Values != null)
+
+                    if(serviceparam.Filter == "T")
                     {
-                        jsonObject.RowCount = jsonObject.Values.Sum(x => x.Adet);
-                    }
+						jsonObject.Values = db.Select<PackageDetailModel>(string.Format(PackageDetailModel.SQL_STRING, serviceparam.InfoId));
+						if (jsonObject.Values != null)
+						{
+							jsonObject.RowCount = jsonObject.Values.Sum(x => x.Adet);
+						}
+					}
+                    else
+                    {
+						jsonObject.Values = db.Select<PackageDetailModel>(string.Format(@"SELECT SUM(""Adet"") ""Adet"",SUM(""Qty"") ""Qty"",SUM(""Tare"") ""Tare"",SUM(""NetWeight"") ""NetWeight"",SUM(""GrossWeight"") ""GrossWeight"" FROM zzv_package_cycle_count_d WHERE package_cycle_count_m_id = {0}", serviceparam.InfoId));
+						if (jsonObject.Values != null)
+						{
+							jsonObject.RowCount = 1;
+						}
+					}
 
                 }
                 return jsonObject.ToString();

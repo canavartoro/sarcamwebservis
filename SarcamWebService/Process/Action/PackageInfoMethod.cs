@@ -38,7 +38,7 @@ namespace SarcamWebService.Process.Action
 
 
                     //jsonObject.Values = db.ExecuteScalar($"SELECT info FROM invv_package_m_inf WHERE package_no = '{serviceparam.SearchEntity}'")?.ToString();
-                    jsonObject.Values = db.ExecuteScalar($@"SELECT ""uyumsoft"".""zzf_get_package_m_inf""('{serviceparam.SearchEntity}')")?.ToString();
+                    jsonObject.Values = db.ExecuteScalar($@"SELECT ""uyumsoft"".""zzf_get_package_m_inf""('{serviceparam.SearchEntity}',{serviceparam.InfoId})")?.ToString();
                     jsonObject.Status = string.IsNullOrWhiteSpace(jsonObject.Values) == false;
                     jsonObject.Message = db.Message;
 

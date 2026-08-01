@@ -94,7 +94,7 @@
             {
                 if (subFolder.Name == ".svn") continue;
                 var child = AddNodeAndDescendents(subFolder, node);
-                foreach (FileInfo file in subFolder.GetFiles())
+                foreach (FileInfo file in subFolder.GetFiles().OrderByDescending(f => f.LastWriteTime))
                 {
 
                     var index = file.FullName.LastIndexOf(@"\", StringComparison.Ordinal);

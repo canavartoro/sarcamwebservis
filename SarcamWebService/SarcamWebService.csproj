@@ -821,6 +821,7 @@
     <Compile Include="Process\Action\QualityReControlMethod.cs" />
     <Compile Include="Process\Action\RafHareketIlkYuklemeMethod.cs" />
     <Compile Include="Process\Action\RafHareketKaydetMethod.cs" />
+    <Compile Include="Process\Action\RefreshPackageCycleCountMethod.cs" />
     <Compile Include="Process\Action\RemovePackegeDMethod.cs" />
     <Compile Include="Process\Action\RevortPackageMethod.cs" />
     <Compile Include="Process\Action\SaveItemPickingDetailMethod.cs" />
@@ -828,6 +829,7 @@
     <Compile Include="Process\Action\SaveLqcResultMethod.cs" />
     <Compile Include="Process\Action\SelectRafMethod.cs" />
     <Compile Include="Process\Action\SendDirectReport2Method.cs" />
+    <Compile Include="Process\Action\ShowReportMethod.cs" />
     <Compile Include="Process\Objects\JsonObject.cs" />
     <Compile Include="Process\Objects\MasterQM.cs" />
     <Compile Include="Process\Objects\ReferralDetailInfo.cs" />
@@ -1011,11 +1013,11 @@
     <VisualStudio>
       <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
         <WebProjectProperties>
-          <UseIIS>False</UseIIS>
+          <UseIIS>True</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>51623</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:51622/</IISUrl>
+          <IISUrl>http://localhost:51620/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

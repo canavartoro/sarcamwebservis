@@ -197,7 +197,7 @@ namespace SarcamWebService.Process.Action
                             resMaster.Surname = serviceparam.Master.us_surname;
                             resMaster.MeasurementOk = true;
                             //resMaster.CreateDate = DateTime.Now;
-                            resMaster.Description4 = serviceparam.Master.description4;
+                            //resMaster.Description4 = serviceparam.Master.description4;
                             resMaster.LqcDate = DateTime.Now.Date;
                             resMaster.ControlQty = serviceparam.Master.control_qty;
                             resMaster.ControlType = ControlType.SıkıKontrol;
@@ -234,6 +234,8 @@ namespace SarcamWebService.Process.Action
                                 {
                                     LqcResultResponse master3 = (LqcResultResponse)XmlHelper.FromXml(res3.Value, typeof(LqcResultResponse));
                                     if (master3 != null) result.Values = master3.Id;
+
+                                    db.Execute(string.Format("UPDATE QLTT_LQC_RESULT set description4 = '{1}' WHERE lqc_result_id = {0}", master3.Id, serviceparam.Master.description4.Replace("'","`")));
 
                                     //int zz_status = 11;
                                     //if (serviceparam.ResultType == 1)

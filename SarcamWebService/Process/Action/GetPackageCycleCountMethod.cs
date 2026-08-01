@@ -38,14 +38,18 @@ namespace SarcamWebService.Process.Action
                     }
 
 
-                    using (var table = db.FillTable($@"SELECT package_cycle_count_m_id,doc_no,TO_CHAR(doc_date, 'DD/MM/YYYY') docdate FROM zz_package_cycle_count_m WHERE create_user_id = {serviceparam.Token.UserId} AND whouse_id = {serviceparam.DepotId} AND is_closed = 0 "))
+                    using (var table = db.FillTable($@"SELECT package_cycle_count_m_id,doc_no,TO_CHAR(doc_date, 'DD/MM/YYYY') docdate FROM zz_package_cycle_count_m WHERE create_user_id = {serviceparam.Token.UserId} AND whouse_id = {serviceparam.DepotId} AND is_closed = 0 LIMIT 1"))
                     {
                         if (table != null && table.Rows.Count > 0)
                         {
                             jsonObject.Status = true;
 
                             jsonObject.RowCount = Convert.ToInt32(table.Rows[0][0]);
-                            jsonObject.Values = db.Select<PackageDetailModel>(string.Format(PackageDetailModel.SQL_STRING, jsonObject.RowCount)); 
+
+							jsonObject.Values = db.Select<PackageDetailModel>(string.Format(@"SELECT SUM(""Adet"") ""Adet"",SUM(""Qty"") ""Qty"",SUM(""Tare"") ""Tare"",SUM(""NetWeight"") ""NetWeight"",SUM(""GrossWeight"") ""GrossWeight"" FROM zzv_package_cycle_count_d WHERE package_cycle_count_m_id = {0}", jsonObject.RowCount));
+
+
+							//jsonObject.Values = db.Select<PackageDetailModel>(string.Format(PackageDetailModel.SQL_STRING, jsonObject.RowCount)); 
                             jsonObject.Message = $"{table.Rows[0][1].ToString()};{table.Rows[0][2].ToString()}";
                             //if (jsonObject.Values != null)
                             //{

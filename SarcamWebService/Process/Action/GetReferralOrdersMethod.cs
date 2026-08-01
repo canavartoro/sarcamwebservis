@@ -32,7 +32,7 @@ CASE WHEN ro.driver_identify_no IS NULL THEN ve.driver_identify_no ELSE ro.drive
 CASE WHEN ro.driver_name IS NULL THEN ve.driver_name ELSE ro.driver_name END driver_name,
 CASE WHEN ro.driver_family_name IS NULL THEN ve.driver_family_name ELSE ro.driver_family_name END driver_family_name,
 CASE WHEN ro.driver_gsm_no IS NULL THEN ve.driver_gsm_no ELSE ro.driver_gsm_no END driver_gsm_no,ro.shipping_desc1,ro.transport_equipment,
-ro.shipping_address1,ro.shipping_address2,ro.shipping_address3
+ro.shipping_address1,ro.shipping_address2,ro.shipping_address3,ro.request_status 
 FROM psmt_referral_orders_m ro LEFT JOIN psmd_vehicle ve ON ro.vehicle_id = ve.vehicle_id LEFT JOIN 
 psmd_transport_type tt ON ro.transport_type_id = tt.transport_type_id LEFT JOIN 
 psmd_transporter tp ON ro.transporter_id = tp.transporter_id LEFT JOIN find_entity fe ON ro.entity_id = fe.entity_id
@@ -114,6 +114,8 @@ AND ro.referral_orders_m_id IN (SELECT d.referral_orders_m_id FROM psmt_referral
         public string shipping_address1 { get; set; }
         public string shipping_address2 { get; set; }
         public string shipping_address3 { get; set; }
+        public int request_status { get; set; }
 
-    }
+
+	}
 }

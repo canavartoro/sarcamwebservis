@@ -40,7 +40,7 @@ namespace SarcamWebService.Process.Action
                     StringBuilder sql = new StringBuilder();
                     sql.AppendFormat(@"SELECT qm.id,qm.lqc_no,qm.doc_no,qm.package_id,pk.package_no package_no2,TO_CHAR(qm.lqc_date, 'DD.MM.YYYY') lqc_date,qm.bom_m_id,
 qm.item_id,it.item_code,it.item_name,qm.unit_id,un.unit_code,qm.control_qty,qm.control_user_id,us.us_name,us.us_surname,us.us_username,qm.description4,qm.use_man2,
-(SELECT px.package_no FROM invd_package_m px WHERE px.source_d_id > 0 AND px.source_d_id = qm.source_d_id ORDER BY px.package_id ASC LIMIT 1) package_no
+(SELECT px.package_no FROM invd_package_m px WHERE px.source_d_id > 0 AND px.source_d_id = qm.source_d_id ORDER BY px.package_id ASC LIMIT 1) package_no,pk.worder_m_id 
 FROM QLTT_LQC_MASTER qm LEFT JOIN invd_item it ON qm.item_id = it.item_id LEFT JOIN 
 users us ON qm.control_user_id = us.us_id LEFT JOIN invd_unit un ON qm.unit_id = un.unit_id LEFT JOIN invd_package_m pk ON qm.package_id = pk.package_id
 WHERE qm.""measurement_ok"" = {1}  AND QM.branch_id = {0} ", serviceparam.Token.BranchId, serviceparam.GetBaseInfo ? "1" : "0");
