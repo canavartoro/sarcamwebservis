@@ -23,16 +23,33 @@ namespace SarcamWebService.Process.Action
                     return valid.ToString();
                 }
 
-                var _SParam = new UTerminalService.ServiceRequestOfInPacKageM();
-                _SParam.Token = (UTerminalService.Token)serviceparam.Token;
-                _SParam.Value = new UTerminalService.InPacKageM();
-                _SParam.Value.WhouseId = serviceparam.WhouseId;
-                _SParam.Value.PackageNo = serviceparam.PackageNo;
-                _SParam.Value.BomPacKageTraMGetItems = true;//serviceparam.BomPacKageTraMGetItems;
-                _SParam.Value.IsMultiInputOutputCriteria = true;
-                _SParam.Value.MultiInputOutputCriteriaValues = new int[] { 1 /*Giriş*/}; //Sadece Girişler okutulmalı.
+                UTerminalService.ServiceResultOfOutPacKageD res = null;
 
-                var res = GetUTerminalService().GetPackageMInfo(_SParam);
+                // Hızlı yol: kullanıcı doğrulanmışsa palet içeriğini ERP'ye gitmeden veritabanından oku.
+                var token = serviceparam.Token;
+                if (token != null && PackageFastLookup.Enabled && TrustedTokenCache.IsTrusted(token.Username, token.Password))
+                {
+                    var fast = PalletBomLookup.TryGet(token.BranchId, serviceparam.WhouseId, serviceparam.PackageNo);
+                    if (fast != null)
+                    {
+                        res = new UTerminalService.ServiceResultOfOutPacKageD { Result = true, Value = fast };
+                    }
+                }
+
+                if (res == null)
+                {
+                    var _SParam = new UTerminalService.ServiceRequestOfInPacKageM();
+                    _SParam.Token = (UTerminalService.Token)serviceparam.Token;
+                    _SParam.Value = new UTerminalService.InPacKageM();
+                    _SParam.Value.WhouseId = serviceparam.WhouseId;
+                    _SParam.Value.PackageNo = serviceparam.PackageNo;
+                    _SParam.Value.BomPacKageTraMGetItems = true;//serviceparam.BomPacKageTraMGetItems;
+                    _SParam.Value.IsMultiInputOutputCriteria = true;
+                    _SParam.Value.MultiInputOutputCriteriaValues = new int[] { 1 /*Giriş*/}; //Sadece Girişler okutulmalı.
+
+                    res = GetUTerminalService().GetPackageMInfo(_SParam);
+                    if (res != null && res.Result && token != null) TrustedTokenCache.MarkTrusted(token.Username, token.Password);
+                }
 
                 if (res.Result && res.Value != null)
                 {
@@ -54,8 +71,17 @@ namespace SarcamWebService.Process.Action
                         {
                             for (int i = 0; i < packageList.Count; i++)
                             {
-                                var packItem = res.Value.BomItems.FirstOrDefault(x => x.ItemId == packageList[i].item_id);
-                                var bomItem = new UTerminalService.OutPacKageDBomItem();
+								UTerminalService.OutPacKageDBomItem packItem = null;
+                                if (res.Value != null && res.Value.BomItems != null)
+                                    packItem = res.Value.BomItems.FirstOrDefault(x => x.ItemId == packageList[i].item_id);
+                                else
+                                    packItem = new UTerminalService.OutPacKageDBomItem();
+                                if (packItem == null)
+                                {
+                                    // Önceden burada NullReferenceException oluşuyordu.
+                                    throw new Exception($"Ambalaj içeriği eşleşmedi! Ambalaj: {res.Value.PackageNo}, Stok: {packageList[i].item_code}");
+                                }
+								var bomItem = new UTerminalService.OutPacKageDBomItem();
                                 bomItem.ItemId = packItem.ItemId;
                                 bomItem.ItemCode = packItem.ItemCode;
                                 bomItem.ItemName = packItem.ItemName;

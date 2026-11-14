@@ -46,7 +46,7 @@ namespace SarcamWebService.Process.Action
 
                             jsonObject.RowCount = Convert.ToInt32(table.Rows[0][0]);
 
-							jsonObject.Values = db.Select<PackageDetailModel>(string.Format(@"SELECT SUM(""Adet"") ""Adet"",SUM(""Qty"") ""Qty"",SUM(""Tare"") ""Tare"",SUM(""NetWeight"") ""NetWeight"",SUM(""GrossWeight"") ""GrossWeight"" FROM zzv_package_cycle_count_d WHERE package_cycle_count_m_id = {0}", jsonObject.RowCount));
+							jsonObject.Values = db.Select<PackageDetailModel>(string.Format(PackageDetailModel.SUMMARY_SQL_STRING, jsonObject.RowCount));
 
 
 							//jsonObject.Values = db.Select<PackageDetailModel>(string.Format(PackageDetailModel.SQL_STRING, jsonObject.RowCount)); 

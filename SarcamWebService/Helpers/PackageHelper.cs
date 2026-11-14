@@ -68,6 +68,9 @@ namespace SarcamWebService.Helpers
 			return uyumWebServ;
 		}
 
+		/// <summary>Son GetPackageInfo çağrısının hangi yoldan gittiği (süre ölçümü logu için).</summary>
+		public string LastLookupPath { get; private set; } = "";
+
 		protected SarcamUvtService.SarcamUvtWebService sarcamUvtService = null;
 		public SarcamUvtService.SarcamUvtWebService GetSarcamUvtService()
 		{
@@ -99,6 +102,28 @@ namespace SarcamWebService.Helpers
 		{
 			ServiceResult<List<PackageDetailModel>> res = new ServiceResult<List<PackageDetailModel>>();
 			List<PackageDetailModel> resp = null;
+
+			// Hızlı yol: kullanıcı son 30 dk içinde ERP'de doğrulandıysa doğrudan veritabanından oku.
+			if (!PackageFastLookup.Enabled)
+			{
+				LastLookupPath = "erp (FastPackageLookup kapali)";
+			}
+			else if (!TrustedTokenCache.IsTrusted(userName, password))
+			{
+				LastLookupPath = "erp (kullanici dogrulanmamis)";
+			}
+			else
+			{
+				PackageDetailModel fast = PackageFastLookup.TryGetPackageInfo(whouseId, packageNo);
+				if (fast != null)
+				{
+					LastLookupPath = "db";
+					res.Success = true;
+					res.Result = new List<PackageDetailModel> { fast };
+					return res;
+				}
+				LastLookupPath = "erp (db'de bulunamadi)";
+			}
 			UTerminalService.ServiceRequestOfItemPickingParam param = new UTerminalService.ServiceRequestOfItemPickingParam();
 			param.Token = new UTerminalService.Token();
 			param.Token.UserName = userName;
@@ -110,6 +135,7 @@ namespace SarcamWebService.Helpers
 			UTerminalService.ServiceResultOfPackageDetail result = utermserv.GetPackageInfo(param);
 			if (result != null)
 			{
+				if (result.Result) TrustedTokenCache.MarkTrusted(userName, password);
 				//Logger.WriteFileLog(new StringBuilder().Append("Ambalaj bilgisi:").Append("Detay:").Append(Logger.ToXml(result)).ToString());
 				res.Success = result.Result;
 				if (result.Result)
@@ -1018,6 +1044,18 @@ WHERE pf.branch_id = {0} AND pf.description = '{1}'", token.BranchId, token.User
 			ServiceResult<List<PackageDetailModel>> res = new ServiceResult<List<PackageDetailModel>>();
 			List<PackageDetailModel> resp = null;
 
+			// Hızlı yol: kullanıcı son 30 dk içinde ERP'de doğrulandıysa doğrudan veritabanından oku.
+			if (PackageFastLookup.Enabled && TrustedTokenCache.IsTrusted(token.Username, token.Password))
+			{
+				PackageDetailModel fast = PackageFastLookup.TryGetPackageMInfo(token.BranchId, token.WhouseId, packageNo);
+				if (fast != null)
+				{
+					res.Success = true;
+					res.Result = new List<PackageDetailModel> { fast };
+					return res;
+				}
+			}
+
 			//UTerminalService.ServiceRequestOfInPacKageM param = new UTerminalService.ServiceRequestOfInPacKageM();
 
 			//param.Token = new UTerminalService.Token();
@@ -1051,6 +1089,7 @@ WHERE pf.branch_id = {0} AND pf.description = '{1}'", token.BranchId, token.User
 			//UTerminalService.ServiceResultOfOutPacKageD result = utermserv.GetPackageMInfo(param);
 			if (result != null)
 			{
+				if (result.Result) TrustedTokenCache.MarkTrusted(token.Username, token.Password);
 				//Logger.WriteFileLog(new StringBuilder().Append("Ambalaj bilgisi:").Append("Detay:").Append(Logger.ToXml(result)).ToString());
 				res.Success = result.Result;
 				if (result.Result)

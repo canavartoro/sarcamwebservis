@@ -94,6 +94,9 @@ WHERE PROFILE.PROFILE_CODE = '{Username}'  {QueryHelper.GetLimitCommand(data.Con
 							reader.Dispose();
 						}
 					}
+
+					// Şifre USERS tablosuna karşı doğrulandı: ambalaj okutmada ERP login'ine gerek kalmasın.
+					TrustedTokenCache.MarkTrusted(Username, Password);
 				}
 
 

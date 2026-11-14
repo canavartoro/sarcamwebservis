@@ -38,21 +38,10 @@ namespace SarcamWebService.Process.Action
                         }.ToString();
                     }
 
-                    var package = db.FillTable($@"SELECT * from ""uyumsoft"".""zz_sp_quality_re_control_get""('{serviceparam.SearchEntity}',{serviceparam.InfoId})");
-                    if (package != null && package.Rows.Count > 0)
-                    {
-                        int id = 0;
-                        int.TryParse(package.Rows[0][0].ToString(), out id);
-                        jsonObject.Status = id > 0;
-                        jsonObject.Message = package.Rows[0][1].ToString();
-                        jsonObject.RowCount = id;
-                    }
-                    else
-                    {
-                        jsonObject.Status = false;
-                        jsonObject.Message = "Server hatası " + db.Message;
-                        jsonObject.RowCount = 0;
-                    }
+                    var check = QualityControlHelper.Check(db, serviceparam.SearchEntity, serviceparam.InfoId);
+                    jsonObject.Status = check.Ok;
+                    jsonObject.Message = check.Message;
+                    jsonObject.RowCount = check.Id;
 
                 }
                 return jsonObject.ToString();

@@ -2493,7 +2493,31 @@ namespace SarcamWebService
                 PackageHelper packageUtil = new PackageHelper(GetUTerminalService());
                 if (filterModel.ProcessType == PackageHelper.AMBALAJ_BUL)//Ambalaj sorgulama
                 {
+                    var swTotal = Stopwatch.StartNew();
                     ServiceResult<List<PackageDetailModel>> res = packageUtil.GetPackageInfo(token.Username, token.Password, filterModel.WhouseId, filterModel.PackageNo);
+                    long lookupMs = swTotal.ElapsedMilliseconds, qualityMs = 0;
+
+                    // Transfer okutması: kalite kontrolü aynı istekte yapılır (ayrı QualityReControlGetMethod çağrısına gerek kalmaz).
+                    if (filterModel.QualityStatus > 0 && res.Success && res.Result != null && res.Result.Count > 0)
+                    {
+                        var swQuality = Stopwatch.StartNew();
+                        QualityControlResult check = QualityControlHelper.Check(filterModel.PackageNo, filterModel.QualityStatus);
+                        qualityMs = swQuality.ElapsedMilliseconds;
+                        if (check.Ok)
+                        {
+                            res.Result[0].QualityChecked = true;
+                        }
+                        else
+                        {
+                            res.Success = false;
+                            res.ErrorMessage = check.Message;
+                            res.Result = null;
+                        }
+                    }
+
+                    // Okutma süre ölçümü: Visual Studio Output penceresinde "[OKUTMA]" ile görünür.
+                    Trace.WriteLine($"[OKUTMA] searchPackageMethod barkod={filterModel.PackageNo} yol={packageUtil.LastLookupPath} " +
+                                    $"ambalaj={lookupMs}ms kalite={qualityMs}ms toplam={swTotal.ElapsedMilliseconds}ms basari={res.Success}");
                     return res.ToString();
                 }
                 else if (filterModel.ProcessType == PackageHelper.AMBALAJ_TRANSFER)//Ambalaj transfer kayit

@@ -19,6 +19,8 @@ namespace SarcamWebService.Models
         public string DocNo { get; set; }
         public string Note { get; set; }
         public bool Print { get; set; }
+        /// <summary>AMBALAJ_BUL ile birlikte çalıştırılacak kalite kontrolü (zz_sp_quality_re_control_get status). 0 = yok.</summary>
+        public int QualityStatus { get; set; }
         public PackageDetailModel PackageM { get; set; }
         public List<PackageDetailModel> PackageDList { get; set; }
     }

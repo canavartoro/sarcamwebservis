@@ -146,6 +146,7 @@ namespace SarcamWebService.Process.Action
                     if(serviceparam.Filter == "T")
                     {
 						jsonObject.Values = db.Select<PackageDetailModel>(string.Format(PackageDetailModel.SQL_STRING, serviceparam.InfoId));
+						PackageDetailModel.FillCounts(jsonObject.Values);
 						if (jsonObject.Values != null)
 						{
 							jsonObject.RowCount = jsonObject.Values.Sum(x => x.Adet);
@@ -153,7 +154,7 @@ namespace SarcamWebService.Process.Action
 					}
                     else
                     {
-						jsonObject.Values = db.Select<PackageDetailModel>(string.Format(@"SELECT SUM(""Adet"") ""Adet"",SUM(""Qty"") ""Qty"",SUM(""Tare"") ""Tare"",SUM(""NetWeight"") ""NetWeight"",SUM(""GrossWeight"") ""GrossWeight"" FROM zzv_package_cycle_count_d WHERE package_cycle_count_m_id = {0}", serviceparam.InfoId));
+						jsonObject.Values = db.Select<PackageDetailModel>(string.Format(PackageDetailModel.SUMMARY_SQL_STRING, serviceparam.InfoId));
 						if (jsonObject.Values != null)
 						{
 							jsonObject.RowCount = 1;

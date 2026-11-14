@@ -15,6 +15,22 @@ namespace SarcamWebService.Models
 
         public const string SQL_STRING = @"SELECT * FROM ""uyumsoft"".""zzv_package_cycle_count_d"" WHERE package_cycle_count_m_id = {0}";
 
+        /// <summary>Sayım özeti: tek satır. Adet = toplam ambalaj (palet içleri dahil), PaletAdet = okutulan palet, BarkodAdet = okutulan barkod.</summary>
+        public const string SUMMARY_SQL_STRING = @"SELECT SUM(""Adet"") ""Adet"", SUM(""Qty"") ""Qty"", SUM(""Tare"") ""Tare"", SUM(""NetWeight"") ""NetWeight"", SUM(""GrossWeight"") ""GrossWeight"",
+COUNT(*) FILTER (WHERE ""Tip"" = 'Palet') ""PaletAdet"", COUNT(*) ""BarkodAdet""
+FROM ""uyumsoft"".""zzv_package_cycle_count_d"" WHERE package_cycle_count_m_id = {0}";
+
+        /// <summary>Detay listesinde her satır bir okutulan barkoddur; özet sayaçlarını satır bazında doldurur.</summary>
+        public static void FillCounts(List<PackageDetailModel> list)
+        {
+            if (list == null) return;
+            foreach (var item in list)
+            {
+                item.BarkodAdet = 1;
+                item.PaletAdet = string.Equals(item.Tip, "Palet", StringComparison.OrdinalIgnoreCase) ? 1 : 0;
+            }
+        }
+
         //        public const string SQL_STRING = @"SELECT
         //  d.package_cycle_count_d_id ""PackageDId"",
         //  d.package_no ""PackageNo"",
@@ -82,5 +98,10 @@ namespace SarcamWebService.Models
         public decimal Tare { get; set; }
         public string Note { get; set; }
         public int Adet { get; set; }
+        public string Tip { get; set; }
+        public int PaletAdet { get; set; }
+        public int BarkodAdet { get; set; }
+        /// <summary>true: kalite kontrolü (PackageFilterModel.QualityStatus) bu istekte yapıldı ve geçti.</summary>
+        public bool QualityChecked { get; set; }
     }
 }

@@ -30,6 +30,9 @@
     <SccProvider>SAK</SccProvider>
     <TargetFrameworkProfile />
     <Use64BitIISExpress />
+    <!-- ERP web servis proxy'lerinin XML serileştiricisini derlemede üret (SarcamWebService.XmlSerializers.dll).
+         Aksi halde uygulama her başladığında ilk ERP çağrısında çalışma anında üretiliyor (birkaç saniye). -->
+    <GenerateSerializationAssemblies>On</GenerateSerializationAssemblies>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -718,6 +721,10 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Helpers\ConnectionHelper.cs" />
+    <Compile Include="Helpers\PackageFastLookup.cs" />
+    <Compile Include="Helpers\PalletBomLookup.cs" />
+    <Compile Include="Helpers\QualityControlHelper.cs" />
+    <Compile Include="Helpers\TrustedTokenCache.cs" />
     <Compile Include="Helpers\DateTimeConverter.cs" />
     <Compile Include="Helpers\DocNumberGenerator.cs" />
     <Compile Include="Helpers\ExtensionMethods.cs" />
